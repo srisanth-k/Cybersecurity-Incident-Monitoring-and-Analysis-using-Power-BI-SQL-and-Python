@@ -1,0 +1,2 @@
+# Cybersecurity-Incident-Monitoring-and-Analysis-using-Power-BI-SQL-and-Python
+Analyzed cybersecurity incident data using SQL and Python (EDA) and built an interactive Power BI dashboard to visualize trends, severity, and system impact. Used SQL for data querying, Python for EDA and data preprocessing, and Power BI to create an interactive dashboard for analyzing cybersecurity incidents, trends, and response performance.
