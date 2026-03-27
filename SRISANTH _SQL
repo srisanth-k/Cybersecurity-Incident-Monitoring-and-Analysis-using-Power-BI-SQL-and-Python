@@ -1,0 +1,64 @@
+CREATE database sri_db;
+use sri_db;
+show tables;
+select*from sricsv;
+
+
+-- average
+
+SELECT AVG(Bytes_Transferred) AS avg_bytes
+FROM sricsv;
+
+--  groupby
+
+SELECT Event_Type, AVG(Bytes_Transferred) AS avg_bytes
+FROM sricsv
+GROUP BY Event_Type;
+
+
+-- having
+
+SELECT Event_Type, AVG(Bytes_Transferred) AS avg_bytes
+FROM sricsv
+GROUP BY Event_Type
+HAVING AVG(Bytes_Transferred) > 15000;
+
+
+SELECT Severity, COUNT(*) AS total_incidents
+FROM sricsv
+GROUP BY Severity;
+
+
+
+
+CREATE TABLE severity_info (
+    Severity VARCHAR(20),
+    Description VARCHAR(100)
+);
+
+SELECT s.ï»¿Incident_ID, s.Event_Type, si.Description
+FROM sricsv s
+LEFT JOIN severity_info si
+ON s.Severity = si.Severity;
+
+
+SELECT s.ï»¿Incident_ID, s.Event_Type, si.Description
+FROM sricsv s
+RIGHT JOIN severity_info si
+ON s.Severity = si.Severity;
+
+
+DESCRIBE sricsv;
+
+
+SELECT Status, COUNT(*) AS total
+FROM sricsv
+GROUP BY Status
+HAVING COUNT(*) > 10;
+
+-- group by
+
+SELECT Status, COUNT(*) AS total
+FROM sricsv
+GROUP BY Status
+HAVING COUNT(*) > 10;
